@@ -1,0 +1,20 @@
+HTTrack3.49-2+htsswf+htsjava launched on Mon, 15 Sep 2025 14:32:46 at https://madebydesignesia.com/themes/gadgetfix/homepage-4.html +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2A25000%f#f -F "Mozilla/4.5 (compatible; HTTrack 3.0x; Windows 98)" -%F "<!-- Mirrored from %s%s by HTTrack Website Copier/3.x [XR&CO'2014], %s -->" -%l "en, *" https://madebydesignesia.com/themes/gadgetfix/homepage-4.html -O1 "C:\My Web Sites\cyber cafe" +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+14:33:37	Error: 	"Not Found" (404) at link https://madebydesignesia.com/themes/gadgetfix/services (from https://madebydesignesia.com/themes/gadgetfix/homepage-4.html)
+14:33:37	Error: 	"Not Found" (404) at link https://madebydesignesia.com/themes/gadgetfix/css/owl.video.play.png (from https://madebydesignesia.com/themes/gadgetfix/css/plugins.css)
+14:33:43	Error: 	"Not Found" (404) at link https://madebydesignesia.com/themes/gadgetfix/images/ui/arrow-down-form.png (from https://madebydesignesia.com/themes/gadgetfix/css/style.css)
+14:33:43	Error: 	"Not Found" (404) at link https://madebydesignesia.com/themes/gadgetfix/images/ui/arrow-down-form-hover.png (from https://madebydesignesia.com/themes/gadgetfix/css/style.css)
+14:33:43	Error: 	"Not Found" (404) at link https://madebydesignesia.com/themes/gadgetfix/images_02/dotted.webp (from https://madebydesignesia.com/themes/gadgetfix/css/style.css)
+14:33:43	Error: 	"Not Found" (404) at link https://madebydesignesia.com/themes/gadgetfix/images_02/list-arrow.png (from https://madebydesignesia.com/themes/gadgetfix/css/style.css)
+14:33:43	Error: 	"Not Found" (404) at link https://madebydesignesia.com/themes/gadgetfix/images/logo-wm.webp (from https://madebydesignesia.com/themes/gadgetfix/homepage-7.html)
+14:33:43	Warning: 	Retry after error -4 (No data (connection closed)) at link https://madebydesignesia.com/themes/gadgetfix/images/misc/salesman.webp (from https://madebydesignesia.com/themes/gadgetfix/homepage-8.html)
+14:33:47	Error: 	"Not Found" (404) at link https://madebydesignesia.com/themes/gadgetfix/recaptcha.js (from https://madebydesignesia.com/themes/gadgetfix/about.html)
+
+HTTrack Website Copier/3.49-2 mirror complete in 1 minutes 1 seconds : 195 links scanned, 185 files written (17665617 bytes overall) [14674717 bytes received at 240569 bytes/sec], 3870293 bytes transferred using HTTP compression in 66 files, ratio 19%, 15.0 requests per connection
+(8 errors, 1 warnings, 0 messages)

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>SIS Computer Education | Future-Ready Courses & High-Speed Cyber Hub</title>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Unlock your potential with SIS Computer Education. We offer job-oriented courses in DCA, Tally, Programming, & Graphic Design, plus a state-of-the-art cyber hub in Krishnagiri." name="description">
+    
+    <!-- FULLY INLINED & REVAMPED CSS -->
+    <style>
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+
+        /* General Reset & Base Styles */
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #0d1117; /* Dark background */
+            color: #c9d1d9; /* Light text */
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Variables and Color Scheme */
+        :root {
+            --primary-color: #ffc107; /* Accent Yellow */
+            --primary-gradient: linear-gradient(90deg, #ffc107, #ff9800);
+            --dark-bg: #0d1117;
+            --mid-bg: #161b22;
+            --light-bg: #21262d;
+            --border-color: #30363d;
+            --text-color-light: #8b949e;
+            --heading-color: #ffffff;
+        }
+
+        /* Utility Classes */
+        .container { max-width: 1200px; margin: auto; padding: 0 15px; }
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 2rem; }
+        .pt-80 { padding-top: 80px; }
+        .pb-80 { padding-bottom: 80px; }
+        .section-dark { background-color: var(--dark-bg); }
+        .bg-dark-2 { background-color: var(--mid-bg); }
+        .lead { font-size: 1.15rem; color: var(--text-color-light); }
+        
+        /* Typography & Headings */
+        h1, h2, h3, h4, h5 { color: var(--heading-color); font-weight: 600; line-height: 1.2; }
+        .subtitle {
+            color: var(--primary-color);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        /* Header & Navigation */
+        header { background-color: rgba(13, 17, 23, 0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color); }
+        #logo img { height: 45px; vertical-align: middle; border-radius: 5px; } /* Added border-radius */
+        #mainmenu { list-style: none; padding: 0; margin: 0; display: flex; }
+        #mainmenu > li > a { color: #fff; text-decoration: none; padding: 20px; display: block; transition: color 0.3s; position: relative; }
+        #mainmenu > li > a:after { content: ''; position: absolute; bottom: 10px; left: 20px; right: 20px; height: 2px; background: var(--primary-gradient); transform: scaleX(0); transition: transform 0.3s ease; }
+        #mainmenu > li > a:hover { color: var(--primary-color); }
+        #mainmenu > li > a:hover:after { transform: scaleX(1); }
+        .de-flex { display: flex; justify-content: space-between; align-items: center; }
+
+        /* Buttons */
+        .btn-main { background: var(--primary-gradient); color: #000; padding: 12px 28px; text-decoration: none; border-radius: 50px; font-weight: bold; display: inline-block; margin-top: 15px; transition: transform 0.3s, box-shadow 0.3s; border: none; }
+        .btn-main:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 12px 25px rgba(255, 193, 7, 0.3); }
+
+        /* Hero Section */
+        .hero-section { padding: 120px 0; overflow: hidden; position: relative; }
+        .hero-section::before { /* Subtle background pattern/overlay */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top left, rgba(255, 193, 7, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at bottom right, rgba(255, 152, 0, 0.05) 0%, transparent 40%);
+            z-index: 0;
+        }
+        .hero-section .container { position: relative; z-index: 1; } /* Ensure content is above overlay */
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-top: 0;
+            color: transparent;
+            background: linear-gradient(90deg, #ffffff, #c9d1d9);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        .hero-text-container .line { display: block; overflow: hidden; }
+        .hero-text-container .line span { display: block; transform: translateY(110%); transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1); }
+
+        /* Scroll-triggered Animations */
+        .scroll-reveal { opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        
+        /* 3D Flip Card Section for Courses */
+        #course-section { perspective: 1500px; }
+        .flip-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .flip-card { background-color: transparent; width: 100%; height: 380px; perspective: 1000px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .flip-card-front { 
+            background: var(--mid-bg); 
+            background: linear-gradient(135deg, var(--mid-bg), #1c222b); /* Subtle gradient for depth */
+        }
+        .flip-card-back { 
+            background: var(--light-bg); 
+            background: linear-gradient(135deg, var(--light-bg), #2a3038); /* Subtle gradient for depth */
+            transform: rotateY(180deg); 
+            display: flex; /* Ensure content is centered */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px; /* Slightly more padding */
+        }
+        .flip-card-back h4 { font-size: 1.3rem; margin-bottom: 10px; color: var(--primary-color);}
+        .flip-card-back p { font-size: 0.95rem; color: var(--text-color-light); }
+        .flip-card h3 {
+            font-size: 1.6rem; /* Slightly larger */
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        .flip-card .duration { font-weight: 500; color: var(--primary-color); margin-bottom: 20px; font-size: 0.95rem;}
+        .flip-card-front > p { font-size: 0.9rem; color: var(--text-color-light); }
+        .flip-card .icon { font-size: 3.2rem; margin-bottom: 15px; background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        
+        /* Why Choose Us Section */
+        .why-us-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .why-us-card {
+            background-color: var(--mid-bg);
+            padding: 30px;
+            border-radius: 12px; /* Slightly more rounded */
+            border: 1px solid var(--border-color);
+            transition: transform 0.4s ease-out, box-shadow 0.4s ease-out; /* Smoother transition */
+            text-align: center;
+        }
+        .why-us-card:hover {
+            transform: translateY(-12px) scale(1.02); /* More prominent lift */
+            box-shadow: 0 18px 35px rgba(0,0,0,0.6); /* Stronger shadow */
+        }
+        .why-us-card .icon { font-size: 2.8rem; color: var(--primary-color); margin-bottom: 18px; /* Slightly larger icon */ }
+        .why-us-card h4 { font-size: 1.3rem; margin-bottom: 10px; }
+        .why-us-card p { font-size: 0.95rem; color: var(--text-color-light); }
+
+        /* Testimonials Section */
+        .testimonial-carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .testimonial-carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            border-radius: 10px; /* Applied to inner carousel */
+        }
+        .testimonial-card-wrapper {
+            flex: 0 0 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .testimonial-card {
+            background-color: var(--light-bg);
+            padding: 35px; /* More padding */
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            text-align: left;
+        }
+        .testimonial-card p {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: #d1d8df;
+            margin-bottom: 25px;
+        }
+        .testimonial-author { display: flex; align-items: center; margin-top: 20px; }
+        .testimonial-author img { width: 55px; height: 55px; border-radius: 50%; margin-right: 18px; border: 2px solid var(--primary-color); object-fit: cover; }
+        .author-info h5 { margin: 0; color: #fff; font-size: 1.1rem; }
+        .author-info span { color: var(--text-color-light); font-size: 0.9rem; }
+
+        .carousel-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 193, 7, 0.7);
+            color: #000;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            line-height: 1;
+            z-index: 10;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .carousel-nav-btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .carousel-nav-btn.prev { left: -20px; }
+        .carousel-nav-btn.next { right: -20px; }
+        
+        /* Location Section */
+        #location-section {
+            padding: 80px 0;
+            background-color: var(--dark-bg);
+        }
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; /* Map takes more space */
+            gap: 50px; /* Increased gap */
+            align-items: center;
+        }
+        .location-map iframe { /* Style for the embedded map */
+            width: 100%;
+            height: 450px; /* Fixed height for consistency */
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            transition: box-shadow 0.3s ease;
+        }
+        .location-map iframe:hover {
+            box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+        }
+        .location-info h2 {
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+        }
+        .location-info p {
+            color: var(--text-color-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #010409;
+            padding: 80px 0 20px;
+            color: var(--text-color-light);
+            border-top: 1px solid var(--border-color);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Adjusted min-width for better fit */
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        footer h5 {
+            color: var(--heading-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        footer h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-gradient);
+        }
+        footer p, footer ul, footer li {
+            font-size: 0.95rem;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        footer ul li {
+            margin-bottom: 12px;
+        }
+        footer a {
+            color: var(--text-color-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: var(--primary-color);
+        }
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+        }
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-icons a {
+            color: #c9d1d9;
+            font-size: 1.3rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        .subfooter {
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .de-flex { flex-direction: column; text-align: center; }
+            #mainmenu { flex-direction: column; width: 100%; padding: 10px 0; border-top: 1px solid var(--border-color); margin-top: 10px;}
+            #mainmenu > li > a { padding: 10px 20px; }
+            #mainmenu > li > a:after { bottom: 0; left: 50%; transform: translateX(-50%) scaleX(0); width: 50px; }
+            #mainmenu > li > a:hover:after { transform: translateX(-50%) scaleX(1); }
+            .hero-section h1 { font-size: 2.8rem; }
+            .location-container { grid-template-columns: 1fr; }
+            .location-map iframe { height: 350px; }
+            .carousel-nav-btn.prev { left: 5px; }
+            .carousel-nav-btn.next { right: 5px; }
+        }
+        @media (max-width: 768px) {
+            .hero-section h1 { font-size: 2.2rem; }
+            .lead { font-size: 1rem; }
+             .subfooter {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+             }
+             .why-us-grid { grid-template-columns: 1fr; }
+             .flip-card-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 576px) {
+            .hero-section h1 { font-size: 1.8rem; }
+            .pt-80, .pb-80 { padding-top: 60px; padding-bottom: 60px; }
+            .location-map iframe { height: 300px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        
+        <header>
+            <div class="container">
+                <div class="de-flex">
+                    <div id="logo">
+                        <a href="http://localhost/ProjectFrontend/landing/sis/cafe/homepage-4.html"> <!-- Changed to # as no specific homepage is given -->
+                            <img src="C:\xampp\htdocs\ProjectFrontend\download.png" alt="get-back">
+                        </a>
+                    </div>
+                    <nav>
+                        <ul id="mainmenu">
+                            <li><a class="menu-item" href="#course-section">Our Courses</a></li>
+                            <li><a class="menu-item" href="#why-us">Why Choose Us</a></li>
+                            <li><a class="menu-item" href="#location-section">Location</a></li>
+                            <li><a class="menu-item" href="#contact">Contact Us</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+        
+        <div id="content">
+
+            <!-- HERO SECTION -->
+            <section class="section-dark hero-section text-center">
+                <div class="container">
+                    <div class="row justify-content-center">                                            
+                        <div class="col-lg-12">
+                            <div class="hero-text-container">
+                                <div class="subtitle scroll-reveal">START YOUR DIGITAL JOURNEY TODAY</div>
+                                <h1>
+                                    <span class="line scroll-reveal"><span>Unlock Your Future.</span></span>
+                                    <span class="line scroll-reveal" style="transition-delay: 0.2s;"><span>Master In-Demand Digital Skills.</span></span>
+                                </h1>
+                                <p class="lead scroll-reveal" style="max-width: 800px; margin: 20px auto; transition-delay: 0.4s;">
+                                    At SIS, we transform ambition into expertise. Explore our job-focused courses and state-of-the-art cyber hub, meticulously designed for your success.
+                                </p>
+                                <a class="btn-main scroll-reveal" href="#course-section" style="transition-delay: 0.6s;">Explore Our Courses</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- WHY CHOOSE US SECTION -->
+            <section id="why-us" class="section-dark pt-80 pb-80">
+                <div class="container">
+                    <div class="text-center mb-4 scroll-reveal">
+                        <div class="subtitle">Our Commitment</div>
+                        <h2 style="margin-bottom: 30px;">Why Train With SIS?</h2>
+                    </div>
+                    <div class="why-us-grid">
+                        <div class="why-us-card scroll-reveal" style="transition-delay: 0s;">
+                            <div class="icon">💻</div>
+                            <h4>Job-Oriented Curriculum</h4>
+                            <p>Our courses are designed with the current job market in mind, focusing on the practical skills employers are looking for.</p>
+                        </div>
+                        <div class="why-us-card scroll-reveal" style="transition-delay: 0.1s;">
+                            <div class="icon">👨‍🏫</div>
+                            <h4>Expert-Led Training</h4>
+                            <p>Learn from industry professionals, including our founder, Software Engineer Mr. Vadivelan, who bring real-world experience to the classroom.</p>
+                        </div>
+                        <div class="why-us-card scroll-reveal" style="transition-delay: 0.2s;">
+                            <div class="icon">🤝</div>
+                            <h4>Personalized Attention</h4>
+                            <p>We believe in quality over quantity. Our small batch sizes ensure that every student gets the individual focus they deserve.</p>
+                        </div>
+                        <div class="why-us-card scroll-reveal" style="transition-delay: 0.3s;">
+                            <div class="icon">🚀</div>
+                            <h4>Modern Infrastructure</h4>
+                            <p>Train in our high-speed, fully equipped computer labs with the latest software and technology at your fingertips.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3D FLIP COURSES SECTION -->
+            <section id="course-section" class="bg-dark-2 pt-80 pb-80">
+                <div class="container">
+                    <div class="text-center mb-4 scroll-reveal">
+                        <div class="subtitle">Deep Dive</div>
+                        <h2 style="margin-bottom: 30px;">Our Job-Oriented Courses</h2>
+                    </div>
+                    <div class="flip-card-grid">
+                        
+                        <div class="flip-card scroll-reveal" style="transition-delay: 0s;">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div class="icon">🖥️</div>
+                                    <h3>Diploma in Computer Applications</h3>
+                                    <div class="duration">[6 Months]</div>
+                                    <p>Your complete foundation in computer proficiency.</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h4>DCA Curriculum</h4>
+                                    <p>Become office-ready with modules covering Computer Fundamentals, Windows OS, the full MS Office Suite (Word, Excel, PowerPoint), Internet skills, and professional typing.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card scroll-reveal" style="transition-delay: 0.1s;">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div class="icon">📊</div>
+                                    <h3>Tally & GST Management</h3>
+                                    <div class="duration">[3 Months]</div>
+                                    <p>Master the #1 accounting software for business.</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h4>Tally Curriculum</h4>
+                                    <p>Gain job-ready accounting skills, including Voucher Entry, Inventory Management, Payroll, and complete GST compliance, from basic concepts to advanced reporting.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card scroll-reveal" style="transition-delay: 0.2s;">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div class="icon">🎨</div>
+                                    <h3>Graphic Design Fundamentals</h3>
+                                    <div class="duration">[4 Months]</div>
+                                    <p>Unleash your creativity in the world of digital media.</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h4>Design Curriculum</h4>
+                                    <p>Learn the tools of the trade with in-depth training on Photoshop for image editing, CorelDraw for vector graphics, and principles of layout design for print and web.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flip-card scroll-reveal" style="transition-delay: 0.3s;">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div class="icon">👨‍💻</div>
+                                    <h3>Programming & Web Basics</h3>
+                                    <div class="duration">[3 Months]</div>
+                                    <p>Build your first programs and websites from scratch.</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h4>Programming Curriculum</h4>
+                                    <p>Step into the world of coding. This course covers Programming Logic, C, C++, an introduction to Python, and the fundamentals of web design with HTML & CSS.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TESTIMONIALS SECTION -->
+            <section class="section-dark pt-80 pb-80">
+                <div class="container">
+                    <div class="text-center mb-4 scroll-reveal">
+                        <div class="subtitle">Success Stories</div>
+                        <h2 style="margin-bottom: 30px;">What Our Students Say</h2>
+                    </div>
+                    <div class="testimonial-carousel-container scroll-reveal" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+                        <div class="testimonial-carousel">
+                            <div class="testimonial-card-wrapper">
+                                <div class="testimonial-card">
+                                    <p>"The DCA course at SIS was a game-changer for me. I went from having basic knowledge to being confident in handling any office task. The hands-on approach and personal attention from the instructors made all the difference."</p>
+                                    <div class="testimonial-author">
+                                      
+                                        <div class="author-info">
+                                            <h5>Priya K.</h5>
+                                            <span>DCA Graduate</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card-wrapper">
+                                <div class="testimonial-card">
+                                    <p>"I enrolled in the Tally & GST course to boost my career prospects, and it was the best decision. The teaching was clear, practical, and focused on real-world accounting scenarios. I secured a job even before completing the course!"</p>
+                                    <div class="testimonial-author">
+                                        
+                                        <div class="author-info">
+                                            <h5>Arjun S.</h5>
+                                            <span>Tally & GST Professional</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="testimonial-card-wrapper">
+                                <div class="testimonial-card">
+                                    <p>"SIS helped me kickstart my design career. The Photoshop and CorelDraw training was thorough, and I loved the practical projects. Highly recommend for anyone looking to get into graphic design!"</p>
+                                    <div class="testimonial-author">
+                                        
+                                        <div class="author-info">
+                                            <h5>Sana R.</h5>
+                                            <span>Graphic Designer</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-nav-btn prev"><i class="fas fa-chevron-left"></i></button>
+                        <button class="carousel-nav-btn next"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- LOCATION SECTION -->
+            <section id="location-section" class="bg-dark-2">
+                <div class="container">
+                     <div class="text-center mb-4 scroll-reveal">
+                        <div class="subtitle">Find Us</div>
+                        <h2 style="margin-bottom: 30px;">Our Location</h2>
+                    </div>
+                    <div class="location-container scroll-reveal">
+                        <div class="location-info">
+                            <h4>Visit Our Center in Krishnagiri</h4>
+                            <p>We are conveniently located on Rayakottai Main Road, easily accessible for students from all parts of the city. Visit us for a counseling session or to experience our high-speed cyber hub.</p>
+                             <a href="https://www.google.com/maps/search/?api=1&query=SIS+Computer+Education+Rayakottai+Road+Wahab+Nagar+Krishnagiri" target="_blank" class="btn-main">Get Directions</a>
+                        </div>
+                        <div class="location-map">
+                            <!-- Embedded Google Map -->
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3904.700142340538!2d78.2046467749179!3d12.518608027731777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bac72a1e67e35b7%3A0xc3cf71a7d65a2977!2sSIS%20Computer%20Education!5e0!3m2!1sen!2sin!4v1701388800000!5m2!1sen!2sin"
+                                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- CONTACT CTA -->
+            <section id="contact" class="section-dark pt-80 pb-80 text-center">
+                <div class="container scroll-reveal">
+                    <h2 style="margin-bottom: 10px;">Ready to Start Your Journey?</h2>
+                    <p class="lead">Enroll in a course or visit our high-speed Cyber Hub today. Our team is ready to assist you.</p>
+                    <a href="tel:+919894263439" class="btn-main" style="margin: 20px 10px;">Call: +91 9894263439</a>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h5>About SIS</h5>
+                        <p>We are dedicated to empowering individuals with job-oriented digital skills. Administered by Software Engineer Mr. Vadivelan, we are a hub for learning and high-speed internet access in Krishnagiri.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Our Courses</h5>
+                        <ul>
+                           <li><a href="#course-section">Diploma in Computer Applications</a></li>
+                            <li><a href="#course-section">Tally & GST Management</a></li>
+                            <li><a href="#course-section">Graphic Design</a></li>
+                            <li><a href="#course-section">Programming & Web Basics</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Contact Info</h5>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i><span>Rayakottai Road, Wahab Nagar, (Above Thulasi Pharmacy), Krishnagiri, TN 635001</span></li>
+                            <li><i class="fas fa-phone-alt"></i><a href="tel:+919894263439">+91 9894263439</a></li>
+                            <li><i class="fas fa-envelope"></i><a href="mailto:contact@sisintegratedsolutions.com">contact@sisintegratedsolutions.com</a></li>
+                        </ul>
+                    </div>
+                     <div class="footer-col">
+                        <h5>Follow Us</h5>
+                        <p>Stay connected with us on social media for the latest news and updates.</p>
+                        <div class="social-icons">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="subfooter">
+                <div class="container">
+                     Copyright 2025 - SIS Integrated Solutions. All Rights Reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // Hero Headline Animation
+        const heroLines = document.querySelectorAll('.hero-text-container .line span');
+        setTimeout(() => {
+            heroLines.forEach((span, index) => {
+                setTimeout(() => {
+                    span.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        }, 500);
+
+        // Scroll Reveal Animation (Generalized)
+        const scrollElements = document.querySelectorAll('.scroll-reveal');
+        const elementInView = (el, dividend = 1) => {
+            const elementTop = el.getBoundingClientRect().top;
+            const elementHeight = el.getBoundingClientRect().height;
+            return (
+                elementTop + elementHeight / dividend <= (window.innerHeight || document.documentElement.clientHeight) &&
+                elementTop + elementHeight >= 0 // Ensure it's not completely out of view above
+            );
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add('visible');
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1)) { // Adjusted dividend for earlier triggering
+                    displayScrollElement(el);
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', handleScrollAnimation);
+
+        // Initial check on load
+        handleScrollAnimation();
+
+
+        // Testimonial Carousel
+        const carousel = document.querySelector('.testimonial-carousel');
+        const prevBtn = document.querySelector('.carousel-nav-btn.prev');
+        const nextBtn = document.querySelector('.carousel-nav-btn.next');
+        const testimonialCount = document.querySelectorAll('.testimonial-card-wrapper').length;
+        let currentIndex = 0;
+
+        function updateCarousel() {
+            const width = document.querySelector('.testimonial-card-wrapper').offsetWidth;
+            carousel.style.transform = `translateX(${-currentIndex * width}px)`;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : testimonialCount - 1;
+            updateCarousel();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex < testimonialCount - 1) ? currentIndex + 1 : 0;
+            updateCarousel();
+        });
+
+        // Update carousel on window resize
+        window.addEventListener('resize', updateCarousel);
+
+        // Initial update
+        updateCarousel();
+
+
+        // Smooth Scrolling for Navigation
+        document.querySelectorAll('a.menu-item[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    });
+    </script>
+
+</body>
+</html>
